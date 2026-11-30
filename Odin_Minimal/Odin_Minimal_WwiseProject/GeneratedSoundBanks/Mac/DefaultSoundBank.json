@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{38D90081-6EAA-44D9-9A6F-4850C1F929AA}",
     "Language": "SFX",
-    "Hash": "{23A96BE5-E8DD-0B11-85DD-469B9DB5EE71}",
+    "Hash": "{557F771F-EB52-7537-D025-6C3949EE0B8F}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\DefaultSoundBank",
     "ShortName": "DefaultSoundBank",
     "Path": "DefaultSoundBank.bnk",
@@ -32,6 +32,7 @@
       "Name": "Play_VoiceChat",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_VoiceChat",
       "GUID": "{225FF3B4-50F2-4B36-85EF-EDF55DF6677F}",
+      "MaxAttenuation": "2000",
       "DurationType": "Unknown",
       "PluginRefs": {
        "Custom": [
@@ -44,6 +45,6 @@
     ]
    }
   ],
-  "FileHash": "{603D642A-060B-60AE-0178-937E8B18B3C0}"
+  "FileHash": "{8BB22D0B-3650-7452-0711-526D81D14992}"
  }
 }
