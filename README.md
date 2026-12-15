@@ -61,7 +61,7 @@ You'll find the utilized Blueprints in the `Content > Odin > AndroidMinimal` dir
 
 ## Basic Multiplayer Synchronization Principles for Proximity Voice Chat
 
-You can find all the relevant Blueprints regarding Multiplayer Synchronization in the `Content > Odin > Multiplayer` directory. The Game Mode BP `GM_OdinMultiplayer` will simply reference the Player Controller and Player Character. The Player Character BP `PC_OdinMultiplayer` will set up Odin by binding to the relevant events and then joining the Odin room.
+You can find all the relevant Blueprints regarding Multiplayer Synchronization in the `Content > Odin > Multiplayer` directory. The Game Mode BP `GM_OdinMultiplayer` will simply reference the Player Controller and Player Character. The Player Controller BP `PC_OdinMultiplayer` will set up Odin by binding to the relevant events and then joining the Odin room.
 
 Multiplayer specific code is called first in the `On Room Joined` event handler. The "Room Joined" callback will provide us with the local player's peer id in the current room. We'll call `Set Pawn Peer Id` Event on our Player Character, which sets the `Peer Id` value on the server. The server will then replicate the value to all connected clients. Because we changed the `Replication` setting of the `Peer Id` value to `RepNotify`, any change to the `Peer Id` value will call the `OnRep_PeerId` function on all clients. The `OnRep_PeerId` function was automatically created by Unreal. 
 
@@ -86,7 +86,7 @@ In the `OnRoomPeerJoined` event callback, we first check if there was already a 
 
 We try setting up the audio playback in both these functions, because we don't know which one will be called first. If the `OnRoomPeerJoined` event is called first, we won't yet have access to the remotely controlled Player Character of the Peer that just joined the room. In this case we'll have to wait for the `OnRep_PeerId` event to be called, before we can set up the audio playback. 
 
-If the `OnRep_PeerId` is called first, we already have acces to the remotely controlled character, but we can't yet setup the Odin Decoder for playback, because the remote peer has not yet joined the Odin room.
+If the `OnRep_PeerId` is called first, we already have access to the remotely controlled character, but we can't yet setup the Odin Decoder for playback, because the remote peer has not yet joined the Odin room.
 
 ### Setting up Audio Playback
 
@@ -104,6 +104,6 @@ For more in-depth information on replication and how to make Proximity Voice Cha
 
 ## Basic Setup without Multiplayer Synchronization
 
-The Blueprint `PC_OdinAndroid` will show how to setup a simple connection to an Odin room, without using Spatializaiton for Proximity Voice Chat. The setup in this case is less complicated, because we don't need to replicate the Odin Peer Id from the dedicated server to the clients' Player Characters. Instead we simply create an `OdinSynthComponent` for each Media that connects to our Odin room on the local Player Controller.
+The Blueprint `PC_OdinAndroid` will show how to setup a simple connection to an Odin room, without using Spatialization for Proximity Voice Chat. The setup in this case is less complicated, because we don't need to replicate the Odin Peer Id from the dedicated server to the clients' Player Characters. Instead we simply create an `OdinSynthComponent` for each Media that connects to our Odin room on the local Player Controller.
 
 The implementation shown in `PC_OdinAndroid` will work on every platform. If the nodes are called on another platform, the Android Permission steps will simply be skipped.
