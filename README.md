@@ -13,7 +13,7 @@ This sample demonstrates the minimal amount of blueprints needed to use ODIN for
 
 - Setting up Odin by creating a new room token, constructing a room handle and joining an Odin room
 - Setting up Audio Capture for the local client and linking it to the Odin room.
-- Connecting remote media streams to local playback with the Odin Synth Component and destroying local playback when a media stream gets disconnected.
+- Connecting remote media streams to [FMOD](https://www.fmod.com/) with the Odin Fmod Adapter and destroying local playback when a media stream gets disconnected.
 - **Proximity Voice Chat:** Using RepNotify to synchronize Odin Peers with Unreal Characters. This makes Proximity Voice Chat possible in Multiplayer games.
 - Handling Android Permissions.
 
@@ -37,6 +37,20 @@ This repository uses [LFS](https://git-lfs.github.com) (large file storage) to m
    ```
    git lfs pull
    ```
+
+## Setting up FMOD
+
+This branch plays the voice in the multiplayer sample through FMOD, using the [Odin FMOD Adapter plugin](https://github.com/4Players/odin-unreal-fmod-adapter). The adapter is included in `Odin_Minimal/Plugins/OdinFmodAdapter`. The FMOD plugin is not part of this repository, so install it before opening the project:
+
+1. Download FMOD for Unreal 2.03.15 for Unreal Engine 5.8 from the [FMOD download page](https://www.fmod.com/download#fmodforunreal). You need a free FMOD account.
+2. Extract the zip file and copy the folders `FMODStudio` and `FMODStudioNiagara` into `Odin_Minimal/Plugins`.
+3. Open `Odin_Minimal/Odin_Minimal.uproject`. If Unreal asks to rebuild modules, confirm.
+
+The function `ConstructPlayback` in `BP_OdinMultiplayerCharacter` adds a `UOdinFmodAdapter` to the remote player's character, sets its attenuation in meters and assigns the peer's decoder. The voice is routed into the bus `bus:/Voice`, where you can mix it and add effects in FMOD Studio. For a detailed explanation of how the adapter works, see our [FMOD integration guide](https://docs.4players.io/voice/unreal/guides/odin-fmod-unreal/).
+
+The built banks are included in `Odin_Minimal/Content/FMOD`. You only need FMOD Studio 2.03.15 to change them: open `Odin_Minimal/Fmod/odin-voice/odin-voice.fspro` and build the project, which writes the banks to `Odin_Minimal/Content/FMOD`.
+
+The Android sample still uses the Odin Synth Component.
 
 ## Starting the Minimal Multiplayer Sample:
 

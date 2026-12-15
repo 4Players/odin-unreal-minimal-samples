@@ -102,3 +102,11 @@
 /xcuserdata
 /OdinTestProject.xcworkspace
 
+## FMOD for Unreal plugin, installed manually
+/Plugins/FMODStudio/
+/Plugins/FMODStudioNiagara/
+
+## FMOD Studio project, local cache and per user files
+/Fmod/**/.cache/
+/Fmod/**/.unsaved/
+/Fmod/**/.user/
