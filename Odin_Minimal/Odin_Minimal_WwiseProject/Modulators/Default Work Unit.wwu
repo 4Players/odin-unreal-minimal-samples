@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{A0DE2BA3-8F97-4FBD-93F1-E247E921C964}" SchemaVersion="133">
+<WwiseDocument Type="WorkUnit" ID="{A0DE2BA3-8F97-4FBD-93F1-E247E921C964}" SchemaVersion="139">
 	<Modulators>
 		<WorkUnit Name="Default Work Unit" ID="{A0DE2BA3-8F97-4FBD-93F1-E247E921C964}" PersistMode="Standalone"/>
 	</Modulators>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{D1EC1624-930A-45DC-9637-131006A3E386}" SchemaVersion="133">
+<WwiseDocument Type="WorkUnit" ID="{D1EC1624-930A-45DC-9637-131006A3E386}" SchemaVersion="139">
 	<Events>
 		<WorkUnit Name="Default Work Unit" ID="{D1EC1624-930A-45DC-9637-131006A3E386}" PersistMode="Standalone">
 			<ChildrenList>

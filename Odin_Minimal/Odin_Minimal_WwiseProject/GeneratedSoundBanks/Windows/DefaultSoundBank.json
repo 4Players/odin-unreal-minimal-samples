@@ -3,14 +3,14 @@
   "Platform": "Windows",
   "BasePlatform": "Windows",
   "SchemaVersion": "16",
-  "SoundBankVersion": "172",
+  "SoundBankVersion": "176",
   "SoundBanks": [
    {
     "Id": "1675065207",
     "Type": "User",
     "GUID": "{38D90081-6EAA-44D9-9A6F-4850C1F929AA}",
     "Language": "SFX",
-    "Hash": "{557F771F-EB52-7537-D025-6C3949EE0B8F}",
+    "Hash": "{37364BAC-2E90-C4F1-908D-09E7A7400432}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\DefaultSoundBank",
     "ShortName": "DefaultSoundBank",
     "Path": "DefaultSoundBank.bnk",
@@ -33,6 +33,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_VoiceChat",
       "GUID": "{225FF3B4-50F2-4B36-85EF-EDF55DF6677F}",
       "MaxAttenuation": "2000",
+      "MaxAttenuationType": "Finite",
+      "MaxFiniteAttenuation": "2000",
       "DurationType": "Unknown",
       "PluginRefs": {
        "Custom": [
@@ -45,6 +47,6 @@
     ]
    }
   ],
-  "FileHash": "{67640205-63CA-1F7F-E31B-FBEFB5119BE9}"
+  "FileHash": "{C3029429-C606-0885-B0F3-8A2078402668}"
  }
 }

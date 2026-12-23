@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<WwiseDocument Type="WorkUnit" ID="{BBE6C720-FF37-4DC6-989F-DB2BE316BC1D}" SchemaVersion="133">
+<WwiseDocument Type="WorkUnit" ID="{BBE6C720-FF37-4DC6-989F-DB2BE316BC1D}" SchemaVersion="139">
 	<Devices>
 		<WorkUnit Name="Default Work Unit" ID="{BBE6C720-FF37-4DC6-989F-DB2BE316BC1D}" PersistMode="Standalone">
 			<ChildrenList>

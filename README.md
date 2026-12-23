@@ -38,6 +38,17 @@ This repository uses [LFS](https://git-lfs.github.com) (large file storage) to m
    git lfs pull
    ```
 
+## Setting up Wwise
+
+This branch plays the voice of the multiplayer sample through Wwise, using our [Wwise Adapter Plugin](https://github.com/4Players/odin-unreal-wwise-adapter). The Wwise Unreal Integration is not part of the repository, so you need to add it before opening the project:
+
+1. Install Wwise 2026.1.5 with the [Audiokinetic Launcher](https://www.audiokinetic.com/download/).
+2. In the `Unreal Engine` tab of the launcher, integrate Wwise into `Odin_Minimal/Odin_Minimal.uproject`. Use the existing Wwise project `Odin_Minimal/Odin_Minimal_WwiseProject/Odin_Minimal_WwiseProject.wproj`.
+3. Open the Unreal project and rebuild the modules if you are asked to.
+
+> [!NOTE]
+> The Wwise project in this branch was saved with Wwise 2026.1 and can't be opened with older versions. The adapter plugin itself also works with Wwise 2025.1.
+
 ## Starting the Minimal Multiplayer Sample:
 
 1. In the `EditorSettings`, under `Level Editor > Play > Multiplayer Options`, make sure the `Run Under One Process` setting is set to `false`
