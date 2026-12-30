@@ -60,7 +60,7 @@ The Android sample still uses the Odin Synth Component.
 3. In the Play-In-Editor options, change the `Number of Players` to more than 1.
 4. Set the `Net Mode` to `Play As Listen Server` or `Play As Client`
 
-This will start the Editor in Multiplayer Mode and spawn the given number of Players. By walking to another Player Character, you will be able to hear yourself speaking from the Character's position, showcasing Proximity Voice Chat in Unreal. You can change the Proximity Voice behavior by adjusting the values in the Asset `Content > Odin > Multiplayer > SA_OdinMultiplayer`.
+This will start the Editor in Multiplayer Mode and spawn the given number of Players. By walking to another Player Character, you will be able to hear yourself speaking from the Character's position, showcasing Proximity Voice Chat in Unreal. You can change the Proximity Voice behavior with the attenuation settings of the `UOdinFmodAdapter`, which `ConstructPlayback` in `BP_OdinMultiplayerCharacter` sets. FMOD uses meters, while Unreal uses centimeters.
 
 > [!IMPORTANT]
 > All Player Controller Blueprints have a variable called `Access Key`. You will need to enter a valid Odin Voice Chat Access Key in order for the
@@ -106,11 +106,11 @@ If the `OnRep_PeerId` is called first, we already have access to the remotely co
 
 ![Setting up Audio Playback](./docs/pc_SetupAudio.webp)
 
-Before setting up the audio playback, we will first check if we already have access to the remotely controlled Player Character that corresponds to the Odin Peer for which we want to setup audio. If yes, we construct a new decoder, register it and then request that a new Odin Synth Component is created on the Player Character and connected to the newly created Odin Decoder.
+Before setting up the audio playback, we will first check if we already have access to the remotely controlled Player Character that corresponds to the Odin Peer for which we want to setup audio. If yes, we construct a new decoder with a sample rate of 48000, register it and then request that a new FMOD adapter is created on the Player Character and connected to the newly created Odin Decoder.
 
-![Odin Synth Component creation on the player character](./docs/character_ConstructPlayback.webp)
+![FMOD adapter creation on the player character](./docs/character_ConstructPlayback.webp)
 
-In the `ConstructPlayback` function, we'll call `Add Component by Class`, select `Odin Synth Component` as class and connect the `Decoder` input. After creation, we'll setup the Synth Components attenuation settings, so that the audio played back from the character is attenuated in a way that it sounds like the voice is coming from the character's position. Take a look at the Attenuation Settings Asset in `Odin > Multiplayer > SA_OdinMultiplayer`.  
+In the `ConstructPlayback` function, we'll call `Add Component by Class` and select `Odin Fmod Adapter` as class. After creation, we'll set the adapter's attenuation in meters, so that the voice is attenuated in a way that it sounds like it is coming from the character's position. Finally we call `Assign Odin Decoder` with the newly created decoder. The adapter plays the voice through FMOD and routes it into the bus `bus:/Voice`.  
 
 ### More information
 
