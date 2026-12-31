@@ -16,7 +16,7 @@ class UOdinDecoder;
  *  using `UAkOdinInputComponent::AssignOdinDecoder`.
  */
 UCLASS(BlueprintType, Blueprintable, meta = (BlueprintSpawnableComponent))
-class UAkOdinInputComponent : public UAkAudioInputComponent
+class ODINWWISEADAPTER_API UAkOdinInputComponent : public UAkAudioInputComponent
 {
 	GENERATED_BODY()
 
